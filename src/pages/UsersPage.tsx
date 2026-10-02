@@ -228,16 +228,16 @@ export const UsersPage: React.FC = () => {
   };
 
   const sortedUsers = [...filteredUsers].sort((a, b) => {
-    let aVal: any = a[sortField as keyof typeof a];
-    let bVal: any = b[sortField as keyof typeof b];
+    let aVal: unknown = a[sortField as keyof typeof a];
+    let bVal: unknown = b[sortField as keyof typeof b];
     
     if (sortField === 'branch') {
       aVal = a.branches?.name || '';
       bVal = b.branches?.name || '';
     }
     
-    if (aVal < bVal) return sortDirection === 'asc' ? -1 : 1;
-    if (aVal > bVal) return sortDirection === 'asc' ? 1 : -1;
+    if ((aVal as string) < (bVal as string)) return sortDirection === 'asc' ? -1 : 1;
+    if ((aVal as string) > (bVal as string)) return sortDirection === 'asc' ? 1 : -1;
     return 0;
   });
 

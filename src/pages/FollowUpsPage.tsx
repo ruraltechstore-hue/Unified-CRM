@@ -94,6 +94,7 @@ export const FollowUpsPage: React.FC = () => {
   useEffect(() => {
     fetchFollowUps();
     fetchMyLeads();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, role]);
 
   const completeFollowUp = async (id: string) => {

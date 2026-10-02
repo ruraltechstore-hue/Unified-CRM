@@ -4,18 +4,17 @@ import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, 
   BarChart, Bar, PieChart, Pie, Cell, Legend
 } from 'recharts';
-import { NoDataDisplay } from './NoDataDisplay';
+
 
 export const PipelineChart: React.FC<{ data: any[] }> = ({ data }) => {
-  if (!data || data.length === 0) {
-    return <NoDataDisplay message="No pipeline data available" />;
-  }
+  const chartData = data && data.length > 0 ? data : [{ name: 'No Data', new: 0, converted: 0 }];
   
   return (
-    <div style={{ width: '100%', height: 300 }}>
-      <ResponsiveContainer>
-        <AreaChart
-          data={data}
+    <div style={{ position: 'relative', width: '100%', height: 300 }}>
+      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart
+          data={chartData}
           margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
         >
           <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
@@ -29,20 +28,20 @@ export const PipelineChart: React.FC<{ data: any[] }> = ({ data }) => {
           <Area type="monotone" dataKey="converted" stackId="1" stroke="#B7F34A" fill="#B7F34A" fillOpacity={0.4} />
         </AreaChart>
       </ResponsiveContainer>
+      </div>
     </div>
   );
 };
 
 export const ConversionFunnelChart: React.FC<{ data: any[] }> = ({ data }) => {
-  if (!data || data.length === 0) {
-    return <NoDataDisplay message="No funnel data available" />;
-  }
+  const chartData = data && data.length > 0 ? data : [{ name: 'No Data', value: 0 }];
 
   return (
-    <div style={{ width: '100%', height: 300 }}>
-      <ResponsiveContainer>
+    <div style={{ position: 'relative', width: '100%', height: 300 }}>
+      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
+        <ResponsiveContainer width="100%" height="100%">
         <BarChart
-          data={data}
+          data={chartData}
           layout="vertical"
           margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
         >
@@ -54,12 +53,14 @@ export const ConversionFunnelChart: React.FC<{ data: any[] }> = ({ data }) => {
             itemStyle={{ color: '#fff' }}
           />
           <Bar dataKey="value" radius={[0, 4, 4, 0]} animationDuration={1500}>
-            {data.map((_entry, index) => (
+            {chartData.map((_entry, index) => (
               <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
             ))}
           </Bar>
         </BarChart>
+
       </ResponsiveContainer>
+      </div>
     </div>
   );
 };
@@ -67,16 +68,15 @@ export const ConversionFunnelChart: React.FC<{ data: any[] }> = ({ data }) => {
 const COLORS = ['#B7F34A', '#3b82f6', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981'];
 
 export const UserRolesChart: React.FC<{ data: any[] }> = ({ data }) => {
-  if (!data || data.length === 0) {
-    return <NoDataDisplay message="No user roles data available" />;
-  }
+  const chartData = data && data.length > 0 ? data : [{ name: 'No Data', value: 1 }]; // Pie needs >0 to draw a circle, we'll make it grey in the cell map
 
   return (
-    <div style={{ width: '100%', height: 300 }}>
-      <ResponsiveContainer>
-        <PieChart>
+    <div style={{ position: 'relative', width: '100%', height: 300 }}>
+      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart>
           <Pie
-            data={data}
+            data={chartData}
             cx="50%"
             cy="50%"
             innerRadius={60}
@@ -85,8 +85,8 @@ export const UserRolesChart: React.FC<{ data: any[] }> = ({ data }) => {
             dataKey="value"
             animationDuration={1500}
           >
-            {data.map((_entry, index) => (
-              <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+            {chartData.map((_entry, index) => (
+              <Cell key={`cell-${index}`} fill={data && data.length > 0 ? COLORS[index % COLORS.length] : '#3f3f46'} />
             ))}
           </Pie>
           <Tooltip 
@@ -96,20 +96,20 @@ export const UserRolesChart: React.FC<{ data: any[] }> = ({ data }) => {
           <Legend verticalAlign="bottom" height={36} wrapperStyle={{ color: '#a1a1aa' }} />
         </PieChart>
       </ResponsiveContainer>
+      </div>
     </div>
   );
 };
 
 export const BranchesChart: React.FC<{ data: any[] }> = ({ data }) => {
-  if (!data || data.length === 0) {
-    return <NoDataDisplay message="No branches data available" />;
-  }
+  const chartData = data && data.length > 0 ? data : [{ name: 'No Data', value: 0 }];
 
   return (
-    <div style={{ width: '100%', height: 300 }}>
-      <ResponsiveContainer>
+    <div style={{ position: 'relative', width: '100%', height: 300 }}>
+      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
+        <ResponsiveContainer width="100%" height="100%">
         <BarChart
-          data={data}
+          data={chartData}
           margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
         >
           <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
@@ -120,26 +120,27 @@ export const BranchesChart: React.FC<{ data: any[] }> = ({ data }) => {
             itemStyle={{ color: '#fff' }}
           />
           <Bar dataKey="value" radius={[4, 4, 0, 0]} animationDuration={1500}>
-            {data.map((_entry, index) => (
+            {chartData.map((_entry, index) => (
               <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
             ))}
           </Bar>
         </BarChart>
+
       </ResponsiveContainer>
+      </div>
     </div>
   );
 };
 
 export const ExecutivePerformanceChart: React.FC<{ data: any[] }> = ({ data }) => {
-  if (!data || data.length === 0) {
-    return <NoDataDisplay message="No performance data available" />;
-  }
+  const chartData = data && data.length > 0 ? data : [{ name: 'No Data', active_leads: 0, conversion_rate: 0 }];
 
   return (
-    <div style={{ width: '100%', height: 300 }}>
-      <ResponsiveContainer>
+    <div style={{ position: 'relative', width: '100%', height: 300 }}>
+      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
+        <ResponsiveContainer width="100%" height="100%">
         <BarChart
-          data={data}
+          data={chartData}
           margin={{ top: 20, right: 30, left: 0, bottom: 5 }}
         >
           <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
@@ -155,6 +156,7 @@ export const ExecutivePerformanceChart: React.FC<{ data: any[] }> = ({ data }) =
           <Bar yAxisId="right" dataKey="conversion_rate" name="Conversion Rate (%)" fill="#3b82f6" radius={[4, 4, 0, 0]} animationDuration={1500} />
         </BarChart>
       </ResponsiveContainer>
+      </div>
     </div>
   );
 };

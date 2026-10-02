@@ -7,12 +7,35 @@ import { supabase } from '../lib/supabase';
 import { ArrowUp, ArrowDown, ArrowUpDown, Users } from 'lucide-react';
 
 export const ManagerDashboard: React.FC = () => {
-  const [data, setData] = useState<any>(null);
-  const [workload, setWorkload] = useState<any>(null);
+  type DashboardData = {
+    my_lead_executives?: number;
+    leads?: { total?: number; converted?: number; created_in_period?: number };
+    follow_ups?: { pending?: number };
+  };
+  type WorkloadData = {
+    profile_id: string;
+    full_name: string;
+    active_leads: number;
+    assigned_leads: number;
+    converted: number;
+    pending_follow_ups: number;
+    conversion_rate: number;
+  };
+  type LeadData = {
+    id: string;
+    full_name: string;
+    status: string;
+    priority: string;
+    updated_at: string;
+    lead_assignments?: unknown;
+  };
+
+  const [data, setData] = useState<DashboardData | null>(null);
+  const [workload, setWorkload] = useState<WorkloadData[] | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const [selectedExecutive, setSelectedExecutive] = useState<any>(null);
-  const [executiveLeads, setExecutiveLeads] = useState<any[]>([]);
+  const [selectedExecutive, setSelectedExecutive] = useState<WorkloadData | null>(null);
+  const [executiveLeads, setExecutiveLeads] = useState<LeadData[]>([]);
   const [loadingLeads, setLoadingLeads] = useState(false);
 
   type WorkloadSortField = 'full_name' | 'active_leads' | 'converted' | 'pending_follow_ups' | 'conversion_rate';
@@ -28,7 +51,7 @@ export const ManagerDashboard: React.FC = () => {
     }
   };
 
-  const openExecutiveLeads = async (exec: any) => {
+  const openExecutiveLeads = async (exec: WorkloadData) => {
     setSelectedExecutive(exec);
     setLoadingLeads(true);
     
@@ -69,7 +92,7 @@ export const ManagerDashboard: React.FC = () => {
   if (loading) return <div style={{ padding: '2rem' }}><DashboardSkeleton /></div>;
   if (!data) return <div>Failed to load dashboard data.</div>;
 
-  const totalAssigned = workload?.reduce((acc: number, curr: any) => acc + (curr.assigned_leads || 0), 0) || 0;
+  const totalAssigned = workload?.reduce((acc: number, curr: WorkloadData) => acc + (curr.assigned_leads || 0), 0) || 0;
 
   const funnelData = [
     { name: 'Total Created', value: data.leads?.created_in_period || 0 },
@@ -77,9 +100,9 @@ export const ManagerDashboard: React.FC = () => {
     { name: 'Converted', value: data.leads?.converted || 0 },
   ].filter(item => item.value > 0);
 
-  const sortedWorkload = [...(workload || [])].sort((a: any, b: any) => {
-    const aVal = a[sortField];
-    const bVal = b[sortField];
+  const sortedWorkload = [...(workload || [])].sort((a: WorkloadData, b: WorkloadData) => {
+    const aVal = a[sortField as keyof WorkloadData] as number | string;
+    const bVal = b[sortField as keyof WorkloadData] as number | string;
     if (aVal < bVal) return sortDirection === 'asc' ? -1 : 1;
     if (aVal > bVal) return sortDirection === 'asc' ? 1 : -1;
     return 0;
@@ -118,19 +141,19 @@ export const ManagerDashboard: React.FC = () => {
         <KPICard title="Pending Follow-ups" value={data.follow_ups?.pending || 0} />
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '2rem' }}>
-        <Card>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+        <Card style={{ minHeight: 0, overflow: 'hidden' }}>
           <div className="card-header">
             <span className="card-title">Team Funnel Overview</span>
           </div>
           <ConversionFunnelChart data={funnelData} />
         </Card>
         
-        <Card>
+        <Card style={{ minHeight: 0, overflow: 'hidden' }}>
           <div className="card-header">
             <span className="card-title">Executive Performance</span>
           </div>
-          <ExecutivePerformanceChart data={workload?.map((w: any) => ({
+          <ExecutivePerformanceChart data={workload?.map((w: WorkloadData) => ({
             name: w.full_name,
             active_leads: w.active_leads,
             conversion_rate: w.conversion_rate
@@ -160,7 +183,7 @@ export const ManagerDashboard: React.FC = () => {
               </tr>
             </thead>
             <tbody>
-              {sortedWorkload.map((w: any) => (
+              {sortedWorkload.map((w: WorkloadData) => (
                 <tr key={w.profile_id}>
                   <td style={{ fontWeight: 500 }}>{w.full_name}</td>
                   <td>{w.active_leads}</td>

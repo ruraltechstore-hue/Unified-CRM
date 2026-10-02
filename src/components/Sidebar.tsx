@@ -24,14 +24,19 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed = false, onToggle }) => {
-  const { role, signOut } = useAuth();
+  const { role, signOut, branchName } = useAuth();
   const [showSignoutConfirm, setShowSignoutConfirm] = useState(false);
+
+  // For managers and lead executives, show their branch name; admin sees default brand
+  const sidebarTitle = (role === 'manager' || role === 'lead_executive') && branchName
+    ? `${branchName} CRM`
+    : 'Etailed CRM';
 
   return (
     <aside className={`sidebar ${isCollapsed ? 'collapsed' : ''}`}>
       <div className="sidebar-header" style={{ justifyContent: isCollapsed ? 'center' : 'flex-start', position: 'relative' }}>
         <img src="/appLogo.png" alt="Logo" style={{ width: '36px', height: '36px', borderRadius: '10px' }} />
-        {!isCollapsed && <div className="sidebar-title">Etailed CRM</div>}
+        {!isCollapsed && <div className="sidebar-title">{sidebarTitle}</div>}
         {onToggle && (
           <button 
             onClick={onToggle} 
