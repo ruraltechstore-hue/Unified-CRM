@@ -141,7 +141,7 @@ export const ManagerDashboard: React.FC = () => {
         <KPICard title="Pending Follow-ups" value={data.follow_ups?.pending || 0} />
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '2rem' }}>
         <Card style={{ minHeight: 0, overflow: 'hidden' }}>
           <div className="card-header">
             <span className="card-title">Team Funnel Overview</span>
