@@ -6,6 +6,7 @@ import { Modal, ConfirmModal } from '../components/ui/Modal';
 import { Drawer } from '../components/ui/Drawer';
 import { NoDataDisplay } from '../components/ui/NoDataDisplay';
 import { Dropdown } from '../components/ui/Dropdown';
+import { LeadWhatsAppSection } from '../components/whatsapp/LeadWhatsAppSection';
 import { useAuth } from '../context/AuthContext';
 import { useAlert } from '../context/AlertContext';
 import { Download, Plus, ChevronDown, ArrowUp, ArrowDown, ArrowUpDown } from 'lucide-react';
@@ -1238,6 +1239,7 @@ export const LeadsList: React.FC = () => {
                 </div>
               </div>
             )}
+            <LeadWhatsAppSection lead={selectedLeadDetails} />
           </div>
         )}
       </Drawer>

@@ -63,6 +63,11 @@ export const NotificationsPage: React.FC = () => {
       navigate('/follow-ups');
     } else if (n.type === 'lead_assigned' || n.type === 'lead_reassigned' || n.type === 'status_changed') {
       navigate('/leads');
+    } else if (n.type === 'whatsapp_message_received' || n.type === 'whatsapp_message_failed' || n.type === 'whatsapp_conversation_assigned') {
+      const convId = n.metadata?.conversation_id;
+      navigate(convId ? `/whatsapp/inbox?conversation=${convId}` : '/whatsapp/inbox');
+    } else if (n.type === 'whatsapp_campaign_completed' || n.type === 'whatsapp_campaign_failed') {
+      navigate('/whatsapp/campaigns');
     }
   };
 

@@ -15,6 +15,12 @@ import { AnalyticsPage } from './pages/AnalyticsPage';
 import { AuditLogsPage } from './pages/AuditLogsPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { WhatsAppDashboardPage } from './pages/whatsapp/WhatsAppDashboardPage';
+import { WhatsAppInboxPage } from './pages/whatsapp/WhatsAppInboxPage';
+import { WhatsAppCampaignsPage } from './pages/whatsapp/WhatsAppCampaignsPage';
+import { WhatsAppTemplatesPage } from './pages/whatsapp/WhatsAppTemplatesPage';
+import { WhatsAppAnalyticsPage } from './pages/whatsapp/WhatsAppAnalyticsPage';
+import { WhatsAppSettingsPage } from './pages/whatsapp/WhatsAppSettingsPage';
 import './index.css';
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
@@ -90,6 +96,18 @@ function App() {
               } />
               <Route path="audit-logs" element={
                 <RoleRoute allowed={['admin']}><AuditLogsPage /></RoleRoute>
+              } />
+
+              {/* WhatsApp Module routes */}
+              <Route path="whatsapp" element={<WhatsAppDashboardPage />} />
+              <Route path="whatsapp/inbox" element={<WhatsAppInboxPage />} />
+              <Route path="whatsapp/analytics" element={<WhatsAppAnalyticsPage />} />
+              <Route path="whatsapp/settings" element={<WhatsAppSettingsPage />} />
+              <Route path="whatsapp/campaigns" element={
+                <RoleRoute allowed={['admin', 'manager']}><WhatsAppCampaignsPage /></RoleRoute>
+              } />
+              <Route path="whatsapp/templates" element={
+                <RoleRoute allowed={['admin', 'manager']}><WhatsAppTemplatesPage /></RoleRoute>
               } />
 
               {/* 404 Catch-all */}

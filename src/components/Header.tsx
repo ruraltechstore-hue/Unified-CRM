@@ -72,6 +72,11 @@ export const Header: React.FC = () => {
       navigate('/follow-ups');
     } else if (notification.type === 'lead_assigned' || notification.type === 'lead_reassigned' || notification.type === 'status_changed') {
       navigate('/leads');
+    } else if (notification.type === 'whatsapp_message_received' || notification.type === 'whatsapp_message_failed' || notification.type === 'whatsapp_conversation_assigned') {
+      const convId = notification.metadata?.conversation_id;
+      navigate(convId ? `/whatsapp/inbox?conversation=${convId}` : '/whatsapp/inbox');
+    } else if (notification.type === 'whatsapp_campaign_completed' || notification.type === 'whatsapp_campaign_failed') {
+      navigate('/whatsapp/campaigns');
     } else {
       navigate('/notifications');
     }

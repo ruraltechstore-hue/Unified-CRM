@@ -15,7 +15,13 @@ import {
   ClipboardList,
   Building2,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  MessageSquare,
+  Inbox,
+  Megaphone,
+  FileText,
+  TrendingUp,
+  Sliders
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -98,6 +104,38 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed = false, onToggle 
           </NavLink>
         </div>
       )}
+
+      <div className="nav-section">
+        {!isCollapsed && <div className="nav-section-title">WhatsApp</div>}
+        <NavLink to="/whatsapp" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} data-tooltip="WhatsApp Dashboard">
+          <MessageSquare size={20} />
+          {!isCollapsed && <span>WA Dashboard</span>}
+        </NavLink>
+        <NavLink to="/whatsapp/inbox" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} data-tooltip="WhatsApp Inbox">
+          <Inbox size={20} />
+          {!isCollapsed && <span>Inbox</span>}
+        </NavLink>
+        {(role === 'admin' || role === 'manager') && (
+          <>
+            <NavLink to="/whatsapp/campaigns" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} data-tooltip="Campaigns">
+              <Megaphone size={20} />
+              {!isCollapsed && <span>Campaigns</span>}
+            </NavLink>
+            <NavLink to="/whatsapp/templates" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} data-tooltip="Message Templates">
+              <FileText size={20} />
+              {!isCollapsed && <span>Templates</span>}
+            </NavLink>
+          </>
+        )}
+        <NavLink to="/whatsapp/analytics" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} data-tooltip="WhatsApp Analytics">
+          <TrendingUp size={20} />
+          {!isCollapsed && <span>WA Analytics</span>}
+        </NavLink>
+        <NavLink to="/whatsapp/settings" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} data-tooltip="WhatsApp Settings">
+          <Sliders size={20} />
+          {!isCollapsed && <span>WA Settings</span>}
+        </NavLink>
+      </div>
 
       <div className="nav-section">
         {!isCollapsed && <div className="nav-section-title">System</div>}
